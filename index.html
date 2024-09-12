@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+    <head>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-FVRJQZXLX7"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-FVRJQZXLX7');
+        </script>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Grinch's Gift Grab!!</title>
+        <meta name="You're the Grinch. Steal all the presents!" content="">
+        <html lang="en">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="apple-touch-icon" sizes="180x180" href="resources/favicon/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="resources/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="resources/favicon/favicon-16x16.png">
+        <link rel="manifest" href="resources/favicon/site.webmanifest">
+        <link rel="mask-icon" href="resources/favicon/safari-pinned-tab.svg" color="#00a300">
+        <link rel="shortcut icon" href="resources/favicon/favicon.ico">
+        <meta name="msapplication-TileColor" content="#00a300">
+        <meta name="msapplication-config" content="resources/favicon/browserconfig.xml">
+        <meta name="theme-color" content="#ffffff">
+        <link rel="stylesheet" href="resources/holiday.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
+        <script src="resources/holiday.js"></script>
+    </head>
+    <body>
+        <main>
+            <div class="game-info">
+                <h5>Current Score: <span id="cS">0</span></h5>
+                <h5>High Score: <span id="cHS">0</span></h5>
+            </div>
+            <div class="modal no-mobile">
+                <img src="resources/gg/gmodal.png">
+                <h2>Grinch's Gift Grab!!</h2>
+                <p>Oh no! Oh my! How can this be? <br> The game was not made to be mobile-friendly!</p>
+                <p>Apologies abound from the Funsize Christmas Crew. <br> We'll get to it if we can, but there's still client work to do!</p>
+            </div>
+            <div class="grinch-game">
+                <div class="buffs">
+                    <div class="buff" id="walk-buff"><span id="walk-buff-type">Speed Up!</span><div id="walk-buff-duration"></div></div>
+                    <div class="buff" id="point-buff"><span>Double Points!</span><div id="point-buff-duration"></div></div>
+                </div>
+                <div class="middle-container">
+                    <div class="game-countdown dead modal">
+                        <h2 id="countdown">3</h2>
+                    </div>
+                    <div class="game-start modal">
+                        <img src="resources/gg/gmodal.png">
+                        <h2>Grinch's Gift Grab!!</h2>
+                        <p>Listen up, you bunch of merry mischief-makers!<br>Move that Grinch left and right to become the best present-takers!</p>
+                        <p>But look out, watch out for those pesky old trees.<br>If you pay them no mind you’ll lose, I guarantee!</p>
+                        <div class="button-row">
+                            <button id="btn-play" title="Start the game from zero, but you're still a hero!">Start Stealing</button>
+                            <button id="btn-play-hundo" title="Start the game from the Fibonacci number nearest your score without going over." class="btn-hundo">Start from <span id="btn-play-hundo-val"></span></button>
+                        </div>
+                        <div class="toggle-container">
+                            <div id="toggle-play" class="toggle toggle-off"></div>
+                            Übergrinch Mode 
+                        </div>
+                        <div id="toggle-items-play" class="toggle-items">
+                            <div class="toggle-item">
+                                <img src="resources/gg/buff-double.png" class="toggle-img"> Coal <br> Double Points
+                            </div>
+                            <div class="toggle-item">
+                                <img src="resources/gg/buff-fast.png" class="toggle-img"> Roast Beast <br> Walk Faster
+                            </div>
+                            <div class="toggle-item">
+                                <img src="resources/gg/buff-slow.png" class="toggle-img"> Candy Cane <br> Walk Slower
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-over modal">
+                        <img src="resources/gg/tree.png">
+                        <h2>Game Over!</h2>
+                        <p>Well now, what now, how can this be?<br>You let the Grinch get smooshed by a tree!</p>
+                        <p>How silly of you, what else can I say?<br>This puts quite a damper on Grinch's great day.</p>
+                        <p>But no bother, no worries, we can turn this around.<br>Let's spread joy and cheer until happiness abounds!</p>
+                        <p>So with a twinkle in eye and a heart full of size, we say<br>"Happy Holidays to all, from us Grinches at Funsize."</p>
+                        <div class="button-row">
+                            <button id="btn-replay" title="Start the game from zero, but you're still a hero!">Try again</button>
+                                <button id="btn-replay-hundo" title="Start the game from the Fibonacci number nearest your score without going over." class="btn-hundo">Try from <span id="btn-replay-hundo-val"></span></button>
+                        </div>
+                        <div class="toggle-container">
+                            <div id="toggle-replay" class="toggle toggle-off"></div>
+                            Übergrinch Mode 
+                        </div>
+                        <div id="toggle-items-replay" class="toggle-items">
+                            <div class="toggle-item">
+                                <img src="resources/gg/buff-double.png" class="toggle-img"> Coal <br> Double Points
+                            </div>
+                            <div class="toggle-item">
+                                <img src="resources/gg/buff-fast.png" class="toggle-img"> Roast Beast <br> Walk Faster
+                            </div>
+                            <div class="toggle-item">
+                                <img src="resources/gg/buff-slow.png" class="toggle-img"> Candy Cane <br> Walk Slower
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grinch-legs">
+                    <div class="grinchl0"></div>
+                    <div class="grinchl1"></div>
+                    <div class="grinchl2"></div>
+                </div>
+                <div class="grinch">
+                    <div class="grinchl"></div>
+                    <div class="grinchr"></div>
+                    <div class="grinchc"></div>
+                </div>
+                <div class="grinchs"></div>
+                <div class="grinch-bag"></div>
+                <div class="amber dead">
+                    <div class="amber-0"></div>
+                    <div class="amber-1"></div>
+                </div>
+            </div>
+            <footer>
+                <div class="game-info">
+                    <h5>Happy Holidays!<a href="https://funsize.co" target="_blank"><img src="resources/gg/holidayheart.gif">Funsize</a></h5>
+                </div>
+                <a class="pp" href="https://funsize.co/privacy.html" target="_blank">Privacy Policy</a>
+            </footer>
+        </main>
+    </body>
+</html>
